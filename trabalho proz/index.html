@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberBank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="screen active" id="login-screen">
+  <img src="imagemcy.webp" alt="Logo do Banco" class="logo">
+  <h2>CyberBank</h2>
+  <form onsubmit="return login(event)">
+    <input type="text" class="input-field" id="user" placeholder="Usuário" required>
+    <input type="password" class="input-field" id="password" placeholder="Senha" required>
+    <button type="submit" class="btn">Entrar</button>
+  </form>
+  <div class="extra-links">
+    <a onclick="showForgot()">Esqueci minha senha</a> | 
+    <a onclick="showRegister()">Criar conta</a>
+  </div>
+</div>
+
+<!-- RECUPERAR SENHA -->
+<div class="screen" id="forgot-screen">
+  <img src="imagemcy.webp" alt="Logo do Banco" class="logo">
+  <h2>Recuperar Senha</h2>
+  <form onsubmit="return recover(event)">
+    <input type="email" class="input-field" id="email" placeholder="Digite seu e-mail" required>
+    <button type="submit" class="btn">Enviar link de recuperação</button>
+  </form>
+  <div class="extra-links">
+    <a onclick="showLogin()">Voltar para o login</a>
+  </div>
+</div>
+
+<!-- CRIAR CONTA -->
+<div class="screen" id="register-screen">
+  <img src="imagemcy.webp" alt="Logo do Banco" class="logo">
+  <h2>Criar Conta</h2>
+  <form onsubmit="return register(event)">
+    <input type="text" class="input-field" id="newuser" placeholder="Nome completo" required>
+    <input type="email" class="input-field" id="newemail" placeholder="E-mail" required>
+    <input type="password" class="input-field" id="newpass" placeholder="Senha" required>
+    <input type="text" class="input-field" id="cpf" placeholder="CPF" required>
+    <input type="date" class="input-field" id="birthdate" required>
+    <div class="row">
+      <input type="text" class="input-field" id="country" placeholder="País" required>
+      <input type="text" class="input-field" id="city" placeholder="Cidade" required>
+      <input type="text" class="input-field" id="state" placeholder="Estado" required>
+    </div>
+    <button type="submit" class="btn">Registrar</button>
+  </form>
+  <div class="extra-links">
+    <a onclick="showLogin()">Já tenho conta</a>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="screen" id="dashboard-screen">
+  <div class="sidebar">
+    <h2>CyberBank</h2>
+    <nav class="menu">
+      <a href="#">Visão Geral</a>
+      <a href="#">Transações</a>
+      <a href="#">Investimentos</a>
+      <a href="#">Cartões</a>
+      <a href="#">Configurações</a>
+    </nav>
+    <button class="upgrade">Ativar Plano Pro</button>
+  </div>
+
+  <div class="main">
+    <header>
+      <img src="imagemcy.webp" alt="Logo do Banco" class="header-logo">
+      <div class="notification-wrapper">
+        <span class="bell">🔔</span>
+        <span class="notif-count" id="notifCount">2</span>
+      </div>
+    </header>
+
+    <section class="balance">
+      <h3>Bem-vindo, <span id="welcome-msg"></span>!</h3>
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <p style="margin:0;">Saldo Total</p>
+        <button id="toggleBalance" style="background:none; border:none; cursor:pointer; font-size:18px;">👁️</button>
+      </div>
+      <p id="accountBalance" style="text-align: left; font-size: 24px;">R$ 12.340,50</p>
+      <button class="detailsBtn">Ver Extrato</button>
+    </section>
+
+    <section class="quick-actions">
+      <div class="action" id="pix">Pix</div>
+      <div class="action" id="transfer">Transferência</div>
+      <div class="action" id="payment">Pagamento</div>
+      <div class="action" id="invest">Investimentos</div>
+    </section>
+
+    <section class="widgets">
+      <div class="widget">Workshops</div>
+      <div class="widget">Investimentos</div>
+      <div class="widget">Indique e Ganhe</div>
+      <div class="widget">Segurança</div>
+      <div class="widget">Cripto</div>
+    </section>
+
+    <section class="cards">
+      <div class="credit-card">
+        <h4>Cartão Cyberbank</h4>
+        <p>Limite: R$ 5.000,00</p>
+      </div>
+      <div class="debit-card">
+        <h4>Cartão Débito</h4>
+        <p>Saldo disponível: R$  12.340,50</p>
+      </div>
+    </section>
+
+    <section class="charts">
+      <h3>Gasto Mensal</h3>
+      <canvas id="balanceChart"></canvas>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
